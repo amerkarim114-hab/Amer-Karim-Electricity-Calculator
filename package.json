@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-electricity-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coulomb's law, field, potential and capacitors for Thanawiya physics, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
