@@ -1,3 +1,11 @@
+<!-- ak-author -->
+<p align="center">
+  <a href="https://eng-amer-karim.vercel.app"><img src="author.png" width="88" height="88" alt="Eng. Amer Karim"></a><br>
+  <a href="https://eng-amer-karim.vercel.app"><b>Eng. Amer Karim</b> — Senior 2027 · One Day or One Day</a>
+</p>
+
+---
+
 # Amer Karim Electricity Calculator
 
 Electrostatics and capacitors for secondary-school physics: Coulomb's law, the field and potential of a point charge, and capacitors in series and parallel.
