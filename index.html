@@ -114,7 +114,7 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
     <div><label for="c2">Capacitance C2 (µF)</label><input id="c2" value="3"></div>
     <div><label for="v">Voltage V (volt)</label><input id="v" value="12"></div>
   </div>
-  <p style="margin-top:12px"><button onclick="runCap()">احسب Capacitors</button></p>
+  <p style="margin-top:12px"><button onclick="runCap()">Calculate capacitor values</button></p>
   <div id="kout"></div>
 </section>
 <footer>Unofficial student tool by Amer Karim</footer>
@@ -145,8 +145,8 @@ function runField(){
     box.innerHTML='<table>'
       +'<tr><th>Electric field E</th><td class="num">'+n(E)+' N/C</td></tr>'
       +'<tr><th>Voltage V</th><td class="num">'+n(V)+' V</td></tr>'
-      +'<tr><th>Direction</th><td>'+(q>0?'بعيدًا عن Charge':'ناحية Charge')+'</td></tr>'
-      +'</table><p class="hint">E = k q / r²، V = k q / r. لاحظ أن E يتناقص مع مربع Distance و V مع Distance.</p>';
+      +'<tr><th>Direction</th><td>'+(q===0?'No field':q>0?'Away from the charge':'Toward the charge')+'</td></tr>'
+      +'</table><p class="hint">E = k q / r², V = k q / r. Field decreases with distance squared; potential decreases with distance.</p>';
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 function runCap(){
@@ -155,8 +155,8 @@ function runCap(){
     var c1=read('c1')*1e-6,c2=read('c2')*1e-6,V=read('v');
     var s=ElecCore.series([c1,c2]),p=ElecCore.parallel([c1,c2]);
     box.innerHTML='<table>'
-      +'<tr><th>توالي: Capacitance المكافئة</th><td class="num">'+n(s*1e6)+' µF</td></tr>'
-      +'<tr><th>توازي: Capacitance المكافئة</th><td class="num">'+n(p*1e6)+' µF</td></tr>'
+      +'<tr><th>Series equivalent capacitance</th><td class="num">'+n(s*1e6)+' µF</td></tr>'
+      +'<tr><th>Parallel equivalent capacitance</th><td class="num">'+n(p*1e6)+' µF</td></tr>'
       +'<tr><th>Parallel charge at V</th><td class="num">'+n(p*V*1e6)+' µC</td></tr>'
       +'<tr><th>Parallel energy</th><td class="num">'+n(ElecCore.capacitorEnergy(p,V))+' J</td></tr>'
       +'<tr><th>Series energy</th><td class="num">'+n(ElecCore.capacitorEnergy(s,V))+' J</td></tr>'
