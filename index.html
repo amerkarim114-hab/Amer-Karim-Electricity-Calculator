@@ -55,7 +55,7 @@
 }
 </script>
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amer Karim Electricity Calculator</title>
@@ -82,84 +82,85 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
 </style>
 <header>
   <h1>Amer Karim Electricity Calculator</h1>
-  <p>قانون كولوم والمجال والجهد والمكثفات على التوالي والتوازي</p>
+  <p>Coulomb's law, electric fields, potential and capacitor networks</p>
 </header>
 <main>
 <section>
-  <h2>1) قانون كولوم</h2>
+  <h2>1) Coulomb's law</h2>
   <div class="grid">
-    <div><label for="q1">الشحنة q1 (µC)</label><input id="q1" value="1"></div>
-    <div><label for="q2">الشحنة q2 (µC)</label><input id="q2" value="-2"></div>
-    <div><label for="r">المسافة r (m)</label><input id="r" value="0.3"></div>
+    <div><label for="q1">Charge q1 (µC)</label><input id="q1" value="1"></div>
+    <div><label for="q2">Charge q2 (µC)</label><input id="q2" value="-2"></div>
+    <div><label for="r">Distance r (m)</label><input id="r" value="0.3"></div>
   </div>
-  <p class="hint">الإشارة مهمة: شحنتان مختلفتان تتجاذبان، ومتماثلتان تتنافران. 1 µC = 10⁻⁶ C.</p>
-  <p style="margin-top:12px"><button onclick="runCoulomb()">احسب القوة</button></p>
+  <p class="hint">Opposite charges attract; like charges repel. 1 µC = 10⁻⁶ C.</p>
+  <p style="margin-top:12px"><button onclick="runCoulomb()">Calculate force</button></p>
   <div id="cout"></div>
 </section>
 
 <section>
-  <h2>2) المجال والجهد لشحنة نقطية</h2>
+  <h2>2) Field and potential of a point charge</h2>
   <div class="grid">
-    <div><label for="qq">الشحنة q (µC)</label><input id="qq" value="2"></div>
-    <div><label for="rr">المسافة r (m)</label><input id="rr" value="0.5"></div>
+    <div><label for="qq">Charge q (µC)</label><input id="qq" value="2"></div>
+    <div><label for="rr">Distance r (m)</label><input id="rr" value="0.5"></div>
   </div>
-  <p style="margin-top:12px"><button onclick="runField()">احسب المجال والجهد</button></p>
+  <p style="margin-top:12px"><button onclick="runField()">Calculate field and potential</button></p>
   <div id="fout"></div>
 </section>
 
 <section>
-  <h2>3) المكثفات</h2>
+  <h2>3) Capacitors</h2>
   <div class="grid">
-    <div><label for="c1">السعة C1 (µF)</label><input id="c1" value="2"></div>
-    <div><label for="c2">السعة C2 (µF)</label><input id="c2" value="3"></div>
-    <div><label for="v">الجهد V (volt)</label><input id="v" value="12"></div>
+    <div><label for="c1">Capacitance C1 (µF)</label><input id="c1" value="2"></div>
+    <div><label for="c2">Capacitance C2 (µF)</label><input id="c2" value="3"></div>
+    <div><label for="v">Voltage V (volt)</label><input id="v" value="12"></div>
   </div>
-  <p style="margin-top:12px"><button onclick="runCap()">احسب المكثفات</button></p>
+  <p style="margin-top:12px"><button onclick="runCap()">Calculate capacitor values</button></p>
   <div id="kout"></div>
 </section>
-<footer>أداة طالب غير رسمية، من إعداد Amer Karim</footer>
+<footer>Unofficial student tool by Amer Karim</footer>
 </main>
 <script src="lib.js"></script>
 <script>
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function read(id){var v=$(id).value.trim(); if(!v || !Number.isFinite(Number(v))) throw new Error('Enter a finite number for '+id); return Number(v);}
 function n(v){return Number(v).toPrecision(4)}
 function runCoulomb(){
   var box=$('cout');
   try{
-    var q1=Number($('q1').value)*1e-6,q2=Number($('q2').value)*1e-6,r=Number($('r').value);
+    var q1=read('q1')*1e-6,q2=read('q2')*1e-6,r=read('r');
     var o=ElecCore.coulomb(q1,q2,r);
     box.innerHTML='<table>'
-      +'<tr><th>مقدار القوة</th><td class="num">'+n(o.magnitude)+' N</td></tr>'
-      +'<tr><th>نوع القوة</th><td>'+(o.attract?'تجاذب':'تنافر')+'</td></tr>'
-      +'<tr><th>ثابت كولوم k</th><td class="num">8.99e9 N·m²/C²</td></tr>'
+      +'<tr><th>Force magnitude</th><td class="num">'+n(o.magnitude)+' N</td></tr>'
+      +'<tr><th>Force type</th><td>'+(q1===0||q2===0?'No force':o.attract?'Attraction':'Repulsion')+'</td></tr>'
+      +'<tr><th>Coulomb constant k</th><td class="num">8.99e9 N·m²/C²</td></tr>'
       +'</table><p class="hint">F = k |q1 q2| / r²</p>';
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 function runField(){
   var box=$('fout');
   try{
-    var q=Number($('qq').value)*1e-6,r=Number($('rr').value);
+    var q=read('qq')*1e-6,r=read('rr');
     var E=ElecCore.fieldOf(q,r),V=ElecCore.potentialOf(q,r);
     box.innerHTML='<table>'
-      +'<tr><th>شدة المجال E</th><td class="num">'+n(E)+' N/C</td></tr>'
-      +'<tr><th>الجهد V</th><td class="num">'+n(V)+' V</td></tr>'
-      +'<tr><th>الاتجاه</th><td>'+(q>0?'بعيدًا عن الشحنة':'ناحية الشحنة')+'</td></tr>'
-      +'</table><p class="hint">E = k q / r²، V = k q / r. لاحظ أن E يتناقص مع مربع المسافة و V مع المسافة.</p>';
+      +'<tr><th>Electric field E</th><td class="num">'+n(E)+' N/C</td></tr>'
+      +'<tr><th>Voltage V</th><td class="num">'+n(V)+' V</td></tr>'
+      +'<tr><th>Direction</th><td>'+(q===0?'No field':q>0?'Away from the charge':'Toward the charge')+'</td></tr>'
+      +'</table><p class="hint">E = k q / r², V = k q / r. Field decreases with distance squared; potential decreases with distance.</p>';
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 function runCap(){
   var box=$('kout');
   try{
-    var c1=Number($('c1').value)*1e-6,c2=Number($('c2').value)*1e-6,V=Number($('v').value);
+    var c1=read('c1')*1e-6,c2=read('c2')*1e-6,V=read('v');
     var s=ElecCore.series([c1,c2]),p=ElecCore.parallel([c1,c2]);
     box.innerHTML='<table>'
-      +'<tr><th>توالي: السعة المكافئة</th><td class="num">'+n(s*1e6)+' µF</td></tr>'
-      +'<tr><th>توازي: السعة المكافئة</th><td class="num">'+n(p*1e6)+' µF</td></tr>'
-      +'<tr><th>شحنة التوازي عند V</th><td class="num">'+n(p*V*1e6)+' µC</td></tr>'
-      +'<tr><th>طاقة التوازي</th><td class="num">'+n(ElecCore.capacitorEnergy(p,V))+' J</td></tr>'
-      +'<tr><th>طاقة التوالي</th><td class="num">'+n(ElecCore.capacitorEnergy(s,V))+' J</td></tr>'
-      +'</table><p class="hint">توالي: 1/C = 1/C1 + 1/C2. توازي: C = C1 + C2. الطاقة = ½ C V²</p>';
+      +'<tr><th>Series equivalent capacitance</th><td class="num">'+n(s*1e6)+' µF</td></tr>'
+      +'<tr><th>Parallel equivalent capacitance</th><td class="num">'+n(p*1e6)+' µF</td></tr>'
+      +'<tr><th>Parallel charge at V</th><td class="num">'+n(p*V*1e6)+' µC</td></tr>'
+      +'<tr><th>Parallel energy</th><td class="num">'+n(ElecCore.capacitorEnergy(p,V))+' J</td></tr>'
+      +'<tr><th>Series energy</th><td class="num">'+n(ElecCore.capacitorEnergy(s,V))+' J</td></tr>'
+      +'</table><p class="hint">Series: 1/C = 1/C1 + 1/C2. Parallel: C = C1 + C2. Energy = ½ C V²</p>';
   }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
 }
 runCoulomb();runField();runCap();
